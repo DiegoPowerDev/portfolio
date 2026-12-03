@@ -7,6 +7,7 @@ import Header from "@/components/Header";
 import PersonalData from "@/components/PersonalData";
 import Proyects from "@/components/Proyects";
 import Skills from "@/components/Skills";
+import FeaturedProduct from "@/components/FeaturedProduct";
 
 export default function Home() {
   return (
@@ -16,6 +17,9 @@ export default function Home() {
         <EmberParticles />
         <PersonalData />
         <Experience />
+        <FadeIn>
+          <FeaturedProduct />
+        </FadeIn>
         <FadeIn>
           <Proyects />
         </FadeIn>

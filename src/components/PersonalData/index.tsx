@@ -16,17 +16,18 @@ export default function PersonalData() {
     >
       <div className="flex flex-col gap-3">
         <span className="text-sm font-mono font-bold text-lime-500 tracking-wide">
-          Full Stack Developer
+          Full Stack Developer · Founder of Trendly Studio
         </span>
+
         <span className="text-sm p-1 w-fit uppercase rounded font-bold bg-lime-500 tracking-wide text-black">
-          Open to remote Frontend / React roles
+          Open to remote Full Stack / React roles
         </span>
 
         <h1 className="text-5xl sm:text-6xl font-medium tracking-tight text-white">
           DIEGO TORRES
         </h1>
 
-        <ul className="flex flex-wrap gap-x-2 gap-y-1 ">
+        <ul className="flex flex-wrap gap-x-2 gap-y-1">
           {mainTechnologies.map((tech, i) => (
             <li key={tech} className="flex items-center gap-2">
               <span>{tech}</span>
@@ -36,8 +37,10 @@ export default function PersonalData() {
             </li>
           ))}
         </ul>
-        <div className="flex md:hidden flex-1 items-center justify-center w-full ">
-          <div className="relative  rounded-full p-[3px] bg-gradient-to-br from-lime-400 to-lime-500 shadow-[0_0_25px_rgba(163,230,53,0.45)]">
+
+        {/* Foto móvil */}
+        <div className="flex md:hidden flex-1 items-center justify-center w-full">
+          <div className="relative rounded-full p-[3px] bg-gradient-to-br from-lime-400 to-lime-500 shadow-[0_0_25px_rgba(163,230,53,0.45)]">
             <div className="rounded-full h-64 w-64 overflow-hidden bg-neutral-900">
               <Image
                 fetchPriority="high"
@@ -51,12 +54,23 @@ export default function PersonalData() {
             </div>
           </div>
         </div>
+
+        {/* Descripción actualizada */}
         <p className="py-4 text-neutral-300 leading-relaxed max-w-md">
-          Frontend Developer focused on React and Next.js, with solid experience
-          building responsive, performant web applications. I also have strong
-          WordPress skills and have worked remotely with US clients, delivering
-          clean code, good UX and measurable improvements in performance and
-          SEO.
+          Full Stack Developer focused on React and Next.js, with solid
+          experience building responsive, performant web applications. Founder &
+          CEO of{" "}
+          <a
+            href="https://trendly.studio"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-lime-400 hover:underline font-medium"
+          >
+            Trendly Studio
+          </a>
+          , a multi-network social publishing SaaS. I also have strong WordPress
+          skills and have worked remotely with US clients, delivering clean
+          code, good UX and measurable improvements in performance and SEO.
         </p>
 
         <div className="flex flex-wrap gap-3 items-center">
@@ -77,12 +91,14 @@ export default function PersonalData() {
         </div>
 
         <div className="flex gap-3 items-center pt-2">
-          <span className="">Let's connect: </span>
+          <span>Let's connect: </span>
           <SocialLinks />
         </div>
       </div>
-      <div className="md:flex flex-1 hidden items-center justify-center w-full ">
-        <div className="relative  rounded-full p-[3px] bg-gradient-to-br from-lime-400 to-lime-500 shadow-[0_0_25px_rgba(163,230,53,0.45)]">
+
+      {/* Foto desktop */}
+      <div className="md:flex flex-1 hidden items-center justify-center w-full">
+        <div className="relative rounded-full p-[3px] bg-gradient-to-br from-lime-400 to-lime-500 shadow-[0_0_25px_rgba(163,230,53,0.45)]">
           <div className="rounded-full h-96 w-96 overflow-hidden bg-neutral-900">
             <Image
               fetchPriority="high"

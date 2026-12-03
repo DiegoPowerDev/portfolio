@@ -1,10 +1,14 @@
 "use client";
+
+import { useState } from "react";
 import { motion } from "framer-motion";
-import { ExternalLink, Github, Folder, Code2 } from "lucide-react";
+import { ExternalLink, Github, Folder, Code2, Expand, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import Image from "next/image";
 import FadeIn from "../animations/fade-in";
 import { cn } from "@/lib/utils";
+import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
+import { IconBrandGithubFilled } from "@tabler/icons-react";
 
 interface Project {
   name: string;
@@ -16,7 +20,49 @@ interface Project {
   liveUrl: string;
   githubUrl?: string;
 }
+
 const projects: Project[] = [
+  {
+    name: "Bidmont Villa",
+    image: "/bidmont.webp",
+    problem:
+      "The hotel website had poor performance, outdated design, and limited online visibility, affecting both organic traffic and paid campaign results.",
+    role: "Frontend & WordPress Developer",
+    stack: [
+      "WordPress",
+      "Gutenberg",
+      "WooCommerce",
+      "SEO",
+      "OpenPay",
+      "Google Ads",
+      "Google Analytics",
+    ],
+    result:
+      "Completely redesigned and optimized the website, significantly improving performance and SEO. Implemented WooCommerce with OpenPay payment integration, migrated the site from Elementor to Gutenberg, and managed Google Ads + Google Analytics to increase organic traffic and conversion opportunities.",
+    liveUrl: "https://bidmontvilla.com",
+  },
+  {
+    name: "TrainBeyond",
+    image: "/trainbeyond.webp",
+    problem:
+      "The existing website had outdated structure, poor performance, and weak SEO.",
+    role: "Web Developer (Remote Contractor – US)",
+    stack: ["WordPress", "JavaScript", "SEO", "Performance Optimization"],
+    result:
+      "Redesigned and optimized key pages, improved Core Web Vitals and SEO, and delivered interactive experiences for a US-based Oil & Gas company while working remotely in an Agile team.",
+    liveUrl: "https://trainbeyond.com",
+  },
+  {
+    name: "Bantel Perú",
+    image: "/bantelperu.webp",
+    problem:
+      "The main company website was built on WordPress + Elementor and suffered from very poor performance due to excessive plugins, slow loading times, and lack of optimization. It also had content and structural issues that affected user experience and SEO.",
+    role: "Frontend & WordPress Developer",
+    stack: ["WordPress", "Elementor", "SEO", "Performance", "Google Analytics"],
+    result:
+      "Completely redesigned key sections of the site, significantly improved performance by reducing unnecessary plugins, and optimized loading speed. Created new sections, updated content according to business needs, implemented proper security practices, regular backups, and ensured correct integration with Google Analytics.",
+    liveUrl: "https://bantelperu.com",
+  },
   {
     name: "Image Library Platform",
     image: "/image-library.webp",
@@ -47,51 +93,14 @@ const projects: Project[] = [
     liveUrl: "https://fastpdfmaster.vercel.app",
     githubUrl: "https://github.com/DiegoPowerDev/PDF-Master-Editor",
   },
-  {
-    name: "TrainBeyond",
-    image: "/trainbeyond.webp",
-    problem:
-      "The existing website had outdated structure, poor performance, and weak SEO.",
-    role: "Web Developer (Remote Contractor – US)",
-    stack: ["WordPress", "JavaScript", "SEO", "Performance Optimization"],
-    result:
-      "Redesigned and optimized key pages, improved Core Web Vitals and SEO, and delivered interactive experiences for a US-based Oil & Gas company while working remotely in an Agile team.",
-    liveUrl: "https://trainbeyond.com",
-  },
-
-  {
-    name: "Bidmont Villa",
-    image: "/bidmont.webp",
-    problem:
-      "The hotel website had poor performance, outdated design, and limited online visibility, affecting both organic traffic and paid campaign results.",
-    role: "Frontend & WordPress Developer",
-    stack: [
-      "WordPress",
-      "Gutenberg",
-      "WooCommerce",
-      "SEO",
-      "OpenPay",
-      "Google Ads",
-      "Google Analytics",
-    ],
-    result:
-      "Completely redesigned and optimized the website, significantly improving performance and SEO. Implemented WooCommerce with OpenPay payment integration, migrated the site from Elementor to Gutenberg, and managed Google Ads + Google Analytics to increase organic traffic and conversion opportunities.",
-    liveUrl: "https://bidmontvilla.com",
-  },
-  {
-    name: "Bantel Perú",
-    image: "/bantelperu.webp",
-    problem:
-      "The main company website was built on WordPress + Elementor and suffered from very poor performance due to excessive plugins, slow loading times, and lack of optimization. It also had content and structural issues that affected user experience and SEO.",
-    role: "Frontend & WordPress Developer",
-    stack: ["WordPress", "Elementor", "SEO", "Performance", "Google Analytics"],
-    result:
-      "Completely redesigned key sections of the site, significantly improved performance by reducing unnecessary plugins, and optimized loading speed. Created new sections, updated content according to business needs, implemented proper security practices, regular backups, and ensured correct integration with Google Analytics.",
-    liveUrl: "https://bantelperu.com",
-  },
 ];
 
 export default function Projects() {
+  const [selectedImage, setSelectedImage] = useState<{
+    src: string;
+    name: string;
+  } | null>(null);
+
   return (
     <div className="max-w-5xl w-full flex flex-col gap-4 px-4">
       <div className="flex items-center gap-2 text-lime-400">
@@ -100,7 +109,7 @@ export default function Projects() {
       </div>
       <p className="">Featured projects I&apos;ve built and contributed to.</p>
 
-      <ul className="grid grid-cols-1 sm:grid-cols-2  gap-4">
+      <ul className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         {projects.map((project, i) => (
           <motion.li
             key={i}
@@ -112,15 +121,26 @@ export default function Projects() {
               "hover:border-lime-400/40",
             )}
           >
-            <FadeIn className=" flex-1" key={project.name} delay={i * 0.1}>
-              <div className="aspect-video max-h-64 bg-neutral-900 flex  justify-center text-neutral-600 text-xs">
+            <FadeIn className="flex-1" key={project.name} delay={i * 0.1}>
+              {/* Image with click to expand */}
+              <div
+                className="relative aspect-video max-h-64 bg-neutral-900 flex justify-center cursor-zoom-in overflow-hidden"
+                onClick={() =>
+                  setSelectedImage({ src: project.image, name: project.name })
+                }
+              >
                 <Image
                   src={project.image}
                   width={500}
                   height={500}
-                  alt="project name"
-                  className="object-contain"
+                  alt={project.name}
+                  className="object-contain transition-transform duration-300 group-hover:scale-[1.03]"
                 />
+
+                {/* Expand icon hint */}
+                <div className="absolute top-2 right-2 p-1.5 rounded-full bg-black/50 text-white/70 opacity-0 group-hover:opacity-100 transition-opacity">
+                  <Expand size={14} />
+                </div>
               </div>
 
               <div className="flex w-full flex-col gap-2 p-4 flex-1">
@@ -133,7 +153,7 @@ export default function Projects() {
                   </h3>
                 </div>
 
-                <dl className=" text-neutral-300 leading-relaxed space-y-0.5">
+                <dl className="text-neutral-300 leading-relaxed space-y-0.5">
                   <div>
                     <dt className="inline text-lime-500">Problem: </dt>
                     <dd className="inline">{project.problem}</dd>
@@ -181,7 +201,7 @@ export default function Projects() {
                         variant="outline"
                         className="w-full border-neutral-700 rounded p-4 text-white hover:bg-neutral-900 gap-1"
                       >
-                        <Github size={13} />
+                        <IconBrandGithubFilled size={13} />
                         GitHub
                       </Button>
                     </a>
@@ -192,6 +212,33 @@ export default function Projects() {
           </motion.li>
         ))}
       </ul>
+
+      {/* ========== LIGHTBOX ========== */}
+      <Dialog
+        open={!!selectedImage}
+        onOpenChange={(open) => !open && setSelectedImage(null)}
+      >
+        <DialogContent className="max-w-5xl w-[95vw] p-0 bg-black/95 border-2 border-neutral-400 overflow-hidden">
+          <DialogTitle className="sr-only">
+            {selectedImage?.name} preview
+          </DialogTitle>
+
+          <div className="relative w-full aspect-video max-h-[85vh]">
+            {selectedImage && (
+              <Image
+                src={selectedImage.src}
+                alt={selectedImage.name}
+                fill
+                className="object-contain"
+                sizes="95vw"
+                priority
+              />
+            )}
+
+            {/* Close button */}
+          </div>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }
