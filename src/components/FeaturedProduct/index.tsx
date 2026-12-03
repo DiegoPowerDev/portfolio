@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, CSSProperties } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   ExternalLink,
@@ -157,7 +157,14 @@ export default function FeaturedProduct() {
             </div>
 
             {/* ========== CONTENT ========== */}
-            <div className="flex flex-col justify-center p-6 md:p-8 gap-5">
+            <div className="flex flex-col justify-center p-6 md:p-8 gap-5 relative">
+              <Image
+                src="/trendly-icon.webp"
+                alt="trendly logo"
+                width={50}
+                height={50}
+                className="absolute opacity-30 w-5/6 h-5/6"
+              />
               <div>
                 <h3 className="text-3xl font-semibold text-white mb-1">
                   Trendly Studio
@@ -166,7 +173,6 @@ export default function FeaturedProduct() {
                   Multi-network social publishing platform
                 </p>
               </div>
-
               <p className="text-neutral-300 leading-relaxed text-[15px]">
                 A SaaS platform built for teams and agencies to create,
                 schedule, and publish content across Facebook, Instagram,
@@ -174,7 +180,6 @@ export default function FeaturedProduct() {
                 content calendar, bulk publishing, team roles, and AI-powered
                 caption and image generation.
               </p>
-
               {/* Key Features */}
               <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm text-neutral-400">
                 <li className="flex items-center gap-2">
@@ -194,7 +199,6 @@ export default function FeaturedProduct() {
                   Team roles & permissions
                 </li>
               </ul>
-
               {/* Tech Stack */}
               <div className="flex flex-wrap gap-1.5">
                 {[
@@ -213,7 +217,6 @@ export default function FeaturedProduct() {
                   </span>
                 ))}
               </div>
-
               {/* CTA */}
               <div className="pt-2">
                 <a

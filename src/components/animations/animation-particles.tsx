@@ -2,6 +2,61 @@
 
 import { useEffect, useRef } from "react";
 
+/* ──────────────────────────────────────────────
+   CONFIG — modifica aquí todo lo que quieras
+   ────────────────────────────────────────────── */
+
+const CONFIG = {
+  // Cantidad de partículas
+  particleCount: 55,
+
+  // Color (RGB separado para poder controlar el alpha)
+  // lime-400 → "163, 230, 53"
+  // white    → "255, 255, 255"
+  color: "255, 255, 255",
+
+  // Opacidad máxima de cada partícula (0–1)
+  maxOpacity: 0.8,
+
+  // Dirección vertical
+  // "up"   → suben
+  // "down" → bajan
+  direction: "down",
+
+  // Velocidad vertical (mínimo y máximo)
+  speedY: {
+    min: 0.4,
+    max: 1.2, // 0.4 + 0.8
+  },
+
+  // Drift horizontal (oscilación lateral)
+  driftX: {
+    min: -2,
+    max: 2, // (Math.random() - 0.5) * 0.6
+  },
+
+  // Tamaño de las partículas
+  size: {
+    min: 0.5,
+    max: 4.5, // 1 + 2.5
+  },
+
+  // Vida de cada partícula (segundos aproximados)
+  life: {
+    min: 6,
+    max: 12, // 6 + 6
+  },
+
+  // Fade in / fade out (porcentaje de la vida)
+  fadeInUntil: 0.15, // 0–15% → aparece
+  fadeOutFrom: 0.7, // 70–100% → desaparece
+
+  // Spawn offset (cuánto más allá del borde aparecen)
+  spawnOffset: 100,
+};
+
+/* ────────────────────────────────────────────── */
+
 interface Particle {
   x: number;
   y: number;
@@ -13,9 +68,6 @@ interface Particle {
   life: number;
   maxLife: number;
 }
-
-const PARTICLE_COUNT = 45;
-const COLOR = "163, 230, 53"; // lime-400 en rgb, para poder controlar el alpha
 
 export default function EmberParticles() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -40,14 +92,25 @@ export default function EmberParticles() {
     }
     window.addEventListener("resize", resize);
 
+    const goingUp = CONFIG.direction === "up";
+
     function createParticle(): Particle {
-      const maxLife = 6 + Math.random() * 6;
+      const maxLife =
+        CONFIG.life.min + Math.random() * (CONFIG.life.max - CONFIG.life.min);
+
       return {
         x: Math.random() * width,
-        y: height + Math.random() * 100,
-        size: 1 + Math.random() * 2.5,
-        speedY: 0.4 + Math.random() * 0.8,
-        driftX: (Math.random() - 0.5) * 0.6,
+        y: goingUp
+          ? height + Math.random() * CONFIG.spawnOffset
+          : -Math.random() * CONFIG.spawnOffset,
+        size:
+          CONFIG.size.min + Math.random() * (CONFIG.size.max - CONFIG.size.min),
+        speedY:
+          CONFIG.speedY.min +
+          Math.random() * (CONFIG.speedY.max - CONFIG.speedY.min),
+        driftX:
+          CONFIG.driftX.min +
+          Math.random() * (CONFIG.driftX.max - CONFIG.driftX.min),
         driftPhase: Math.random() * Math.PI * 2,
         opacity: 0,
         life: 0,
@@ -55,12 +118,16 @@ export default function EmberParticles() {
       };
     }
 
-    const particles: Particle[] = Array.from({ length: PARTICLE_COUNT }, () => {
-      const p = createParticle();
-      p.y = Math.random() * height; // distribución inicial en toda la pantalla
-      p.life = Math.random() * p.maxLife;
-      return p;
-    });
+    const particles: Particle[] = Array.from(
+      { length: CONFIG.particleCount },
+      () => {
+        const p = createParticle();
+        // distribución inicial en toda la pantalla
+        p.y = Math.random() * height;
+        p.life = Math.random() * p.maxLife;
+        return p;
+      },
+    );
 
     let animationId: number;
 
@@ -69,29 +136,35 @@ export default function EmberParticles() {
 
       for (const p of particles) {
         p.life += 0.016; // ~60fps
-        p.y -= p.speedY;
+
+        // Movimiento vertical según dirección
+        p.y += goingUp ? -p.speedY : p.speedY;
+
+        // Drift horizontal (oscilación)
         p.x += Math.sin(p.life + p.driftPhase) * p.driftX;
 
-        // fade in al nacer, fade out al morir
+        // Fade in / fade out
         const lifeRatio = p.life / p.maxLife;
-        if (lifeRatio < 0.15) {
-          p.opacity = lifeRatio / 0.15;
-        } else if (lifeRatio > 0.7) {
-          p.opacity = 1 - (lifeRatio - 0.7) / 0.3;
+        if (lifeRatio < CONFIG.fadeInUntil) {
+          p.opacity = lifeRatio / CONFIG.fadeInUntil;
+        } else if (lifeRatio > CONFIG.fadeOutFrom) {
+          p.opacity =
+            1 - (lifeRatio - CONFIG.fadeOutFrom) / (1 - CONFIG.fadeOutFrom);
         } else {
           p.opacity = 1;
         }
-        p.opacity = Math.max(0, Math.min(1, p.opacity)) * 0.5;
+        p.opacity = Math.max(0, Math.min(1, p.opacity)) * CONFIG.maxOpacity;
 
+        // Dibujar
         ctx!.beginPath();
         ctx!.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-        ctx!.fillStyle = `rgba(${COLOR}, ${p.opacity})`;
-
-        ctx!.shadowColor = `rgba(${COLOR}, ${p.opacity})`;
+        ctx!.fillStyle = `rgba(${CONFIG.color}, ${p.opacity})`;
+        ctx!.shadowColor = `rgba(${CONFIG.color}, ${p.opacity})`;
         ctx!.fill();
 
-        // reset cuando muere o sale de pantalla
-        if (p.life >= p.maxLife || p.y < -20) {
+        // Reset cuando muere o sale de pantalla
+        const outOfBounds = goingUp ? p.y < -20 : p.y > height + 20;
+        if (p.life >= p.maxLife || outOfBounds) {
           Object.assign(p, createParticle());
         }
       }
@@ -110,7 +183,7 @@ export default function EmberParticles() {
   return (
     <canvas
       ref={canvasRef}
-      className="pointer-events-none fixed inset-0 -z-10"
+      className="pointer-events-none fixed inset-0 z-50"
       aria-hidden="true"
     />
   );

@@ -1,9 +1,16 @@
 "use client";
 
-import Link from "next/link";
 import { useState } from "react";
-import { Menu, X } from "lucide-react";
+import { Menu } from "lucide-react";
 import useSection from "@/hooks/useSection";
+import {
+  Sheet,
+  SheetContent,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+} from "@/components/ui/sheet";
+import { cn } from "@/lib/utils";
 
 interface MenuItem {
   title: string;
@@ -21,25 +28,37 @@ export default function Header() {
   const { section, setSection } = useSection();
   const [open, setOpen] = useState(false);
 
+  const handleNavClick = (url: string) => {
+    setSection(url);
+    setOpen(false);
+  };
+
   return (
     <header className="sticky top-0 z-50 w-full border-b border-neutral-800/80 bg-[#0B0E12]/50 backdrop-blur-sm">
-      <div className="mx-auto flex w-full max-w-5xl items-center justify-between px-4 ">
-        <Link
-          href="#about"
-          className="flex items-center gap-1.5 text-3xl font-semibold outline-none  tracking-tight py-4"
-        >
-          <span className="text-white">Diego</span>
-          <span className="text-lime-400">Torres</span>
-        </Link>
+      <div className="mx-auto flex h-14 w-full max-w-5xl items-center justify-between px-4">
+        {/* Logo / Name (opcional) */}
+        <div className="w-full h-full flex items-center justify-center">
+          <img
+            src="/holidays.webp"
+            alt="holidays logo"
+            className="object-contain z-10 w-full h-full"
+            loading="eager"
+            fetchPriority="high"
+          />
+        </div>
 
+        {/* Desktop Navigation */}
         <nav className="hidden md:block">
-          <ul className="flex items-center gap-8 ">
+          <ul className="flex items-center gap-8">
             {menuOptions.map((item) => (
               <li key={item.url}>
                 <a
+                  href={item.url}
                   onClick={() => setSection(item.url)}
-                  href={item.url}
-                  className={`font-bold outline-none hover:underline py-4 ${section === item.url && "text-lime-400 "}`}
+                  className={cn(
+                    "font-bold outline-none hover:underline py-4 transition-colors",
+                    section === item.url && "text-lime-400",
+                  )}
                 >
                   {item.title}
                 </a>
@@ -47,36 +66,46 @@ export default function Header() {
             ))}
           </ul>
         </nav>
-        <div></div>
-        <button
-          onClick={() => setOpen(!open)}
-          className="md:hidden text-white"
-          aria-label="Toggle menu"
-        >
-          {open ? <X size={22} /> : <Menu size={22} />}
-        </button>
-      </div>
 
-      {open && (
-        <nav className="md:hidden border-t border-b border-neutral-800 bg-[#0B0E12] p-4">
-          <ul className="flex flex-col gap-2 text-lg text-neutral-400">
-            {menuOptions.map((item) => (
-              <li key={item.url}>
+        {/* Mobile Hamburger + Sheet */}
+        <Sheet open={open} onOpenChange={setOpen}>
+          <SheetTrigger
+            className="md:hidden inline-flex items-center justify-center rounded-md p-2 text-white hover:bg-white/10 focus:outline-none"
+            aria-label="Open menu"
+          >
+            <Menu className="h-6 w-6" />
+          </SheetTrigger>
+
+          <SheetContent
+            side="right"
+            className="w-[280px] sm:w-[320px] bg-[#0B0E12] border-neutral-800 text-white p-0"
+          >
+            <SheetHeader className="px-6 pt-6 pb-4 border-b border-neutral-800">
+              <SheetTitle className="text-left text-white text-lg font-semibold">
+                Diego <span className="text-lime-400">Torres</span>
+              </SheetTitle>
+            </SheetHeader>
+
+            <nav className="flex flex-col gap-1 p-4">
+              {menuOptions.map((item) => (
                 <a
+                  key={item.url}
                   href={item.url}
-                  onClick={() => {
-                    setOpen(false);
-                    setSection(item.url);
-                  }}
-                  className={`block font-bold py-3 ${section === item.url && "text-lime-400 "}`}
+                  onClick={() => handleNavClick(item.url)}
+                  className={cn(
+                    "px-4 py-3 text-base font-medium rounded-lg transition-colors",
+                    section === item.url
+                      ? "bg-lime-400/10 text-lime-400"
+                      : "text-neutral-300 hover:bg-white/10 hover:text-white",
+                  )}
                 >
                   {item.title}
                 </a>
-              </li>
-            ))}
-          </ul>
-        </nav>
-      )}
+              ))}
+            </nav>
+          </SheetContent>
+        </Sheet>
+      </div>
     </header>
   );
 }
