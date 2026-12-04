@@ -16,13 +16,9 @@ export default function Home() {
         <EmberParticles />
         <PersonalData />
         <Experience />
-
         <FeaturedProduct />
-
         <Proyects />
-
         <Skills />
-
         <Contact />
       </main>
       <Footer />
