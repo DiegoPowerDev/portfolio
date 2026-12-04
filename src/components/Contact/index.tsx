@@ -52,7 +52,12 @@ export default function Contact() {
     <div id="contact" className="max-w-5xl w-full flex flex-col gap-4 px-4">
       <div className="flex items-center gap-2 text-lime-400">
         <Mail size={20} />
-        <h2 className="text-4xl font-medium">CONTACT ME</h2>
+        <h2
+          className="text-4xl font-medium"
+          style={{ textShadow: "0px 12px 20px #a3e635" }}
+        >
+          CONTACT ME
+        </h2>
       </div>
       <p className=" ">
         Open to remote opportunities and freelance projects. I reply within 24

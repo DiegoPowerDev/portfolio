@@ -15,7 +15,10 @@ export default function PersonalData() {
       className="max-w-5xl w-full h-full flex flex-col md:flex-row justify-between"
     >
       <div className="flex flex-col gap-3">
-        <span className="text-sm font-mono font-bold text-lime-500 tracking-wide">
+        <span
+          style={{ textShadow: "0px 2px 10px #a3e635" }}
+          className="text-sm font-mono font-bold text-lime-500 tracking-wide"
+        >
           Full Stack Developer · Founder of Trendly Studio
         </span>
 

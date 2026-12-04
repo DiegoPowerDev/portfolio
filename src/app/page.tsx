@@ -1,4 +1,3 @@
-import FadeIn from "@/components/animations/fade-in";
 import EmberParticles from "@/components/animations/animation-particles";
 import Contact from "@/components/Contact";
 import Experience from "@/components/Experience";

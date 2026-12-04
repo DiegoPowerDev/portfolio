@@ -58,7 +58,12 @@ export default function Experience() {
       <div className="flex flex-col max-w-5xl w-full px-4">
         <div className="flex items-center gap-2 text-lime-400 mb-10">
           <BriefcaseBusiness size={20} />
-          <h2 className="text-4xl font-medium">EXPERIENCE</h2>
+          <h2
+            style={{ textShadow: "0px 12px 20px #a3e635" }}
+            className="text-4xl font-medium"
+          >
+            EXPERIENCE
+          </h2>
         </div>
         <div className="relative">
           <div className="absolute left-[15px] top-2 bottom-2 w-[2px] bg-lime-500" />

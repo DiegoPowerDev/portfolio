@@ -44,11 +44,14 @@ export default function FeaturedProduct() {
     setCurrent((prev) => (prev - 1 + images.length) % images.length);
 
   return (
-    <div className="max-w-5xl w-full flex flex-col gap-6 px-4">
+    <div id="featured" className="max-w-5xl w-full flex flex-col gap-6 px-4">
       {/* Section Title */}
       <div className="flex items-center gap-2 text-yellow-400 ">
         <Rocket size={22} />
-        <h2 className="text-4xl font-medium text-shadow-yellow-400 text-shadow-lg">
+        <h2
+          className="text-4xl font-medium"
+          style={{ textShadow: "0px 12px 20px #facc15" }}
+        >
           FEATURED PRODUCT
         </h2>
       </div>

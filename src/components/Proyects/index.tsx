@@ -105,7 +105,12 @@ export default function Projects() {
     <div className="max-w-5xl w-full flex flex-col gap-4 px-4">
       <div className="flex items-center gap-2 text-lime-400">
         <Folder size={20} />
-        <h2 className="text-4xl font-medium">PROJECTS</h2>
+        <h2
+          className="text-4xl font-medium"
+          style={{ textShadow: "0px 12px 20px #a3e635" }}
+        >
+          PROJECTS
+        </h2>
       </div>
       <p className="">Featured projects I&apos;ve built and contributed to.</p>
 

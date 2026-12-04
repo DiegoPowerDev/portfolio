@@ -62,7 +62,12 @@ export default function Skills() {
     <div id="skills" className="max-w-5xl w-full flex flex-col gap-8 px-4">
       <div className="flex items-center gap-2 text-lime-400">
         <Code2 size={20} />
-        <h2 className="text-4xl font-medium">SKILLS</h2>
+        <h2
+          style={{ textShadow: "0px 12px 20px #a3e635" }}
+          className="text-4xl font-medium"
+        >
+          SKILLS
+        </h2>
       </div>
 
       <div className="flex flex-col gap-8">

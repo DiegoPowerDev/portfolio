@@ -20,6 +20,7 @@ interface MenuItem {
 const menuOptions: MenuItem[] = [
   { title: "About", url: "#about" },
   { title: "Experience", url: "#experience" },
+  { title: "SaaS", url: "#featured" },
   { title: "Skills", url: "#skills" },
   { title: "Contact", url: "#contact" },
 ];
@@ -53,11 +54,22 @@ export default function Header() {
             {menuOptions.map((item) => (
               <li key={item.url}>
                 <a
+                  style={{
+                    textShadow:
+                      section === item.url
+                        ? item.url === "#featured"
+                          ? "0px 5px 10px #facc15"
+                          : "0px 5px 10px #a3e635"
+                        : "none",
+                  }}
                   href={item.url}
                   onClick={() => setSection(item.url)}
                   className={cn(
                     "font-bold outline-none hover:underline py-4 transition-colors",
                     section === item.url && "text-lime-400",
+                    item.url === "#featured" &&
+                      section === item.url &&
+                      "text-yellow-400",
                   )}
                 >
                   {item.title}
@@ -91,12 +103,23 @@ export default function Header() {
                 <a
                   key={item.url}
                   href={item.url}
+                  style={{
+                    textShadow:
+                      section === item.url
+                        ? item.url === "#featured"
+                          ? "0px 2px 20px #facc15"
+                          : "0px 2px 20px #a3e635"
+                        : "none",
+                  }}
                   onClick={() => handleNavClick(item.url)}
                   className={cn(
                     "px-4 py-3 text-base font-medium rounded-lg transition-colors",
                     section === item.url
-                      ? "bg-lime-400/10 text-lime-400"
+                      ? " text-lime-400"
                       : "text-neutral-300 hover:bg-white/10 hover:text-white",
+                    item.url === "#featured" &&
+                      section === item.url &&
+                      "text-yellow-500",
                   )}
                 >
                   {item.title}
