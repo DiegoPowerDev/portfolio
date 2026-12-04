@@ -36,17 +36,9 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Diego Torres | Full Stack Developer",
     description:
-      "React & Next.js developer. Founder of Trendly Studio. Experience delivering performant, SEO-optimized web apps for US and LATAM clients. Open to remote roles.",
+      "React & Next.js developer and founder of Trendly Studio. Building fast, SEO-optimized web apps. Open to remote roles.",
     url: SITE_URL,
     siteName: "Diego Torres",
-    images: [
-      {
-        url: "/logo.webp",
-        width: 1200,
-        height: 630,
-        alt: "Diego Torres - Full Stack Developer",
-      },
-    ],
     locale: "en_US",
     type: "website",
   },
@@ -55,7 +47,6 @@ export const metadata: Metadata = {
     title: "Diego Torres | Full Stack Developer",
     description:
       "React & Next.js developer. Founder of Trendly Studio. Open to remote roles.",
-    images: ["/logo.webp"],
   },
   verification: {
     google: "abSLIjYehY7UNNtTck9OZ0lKx9FvXoWr4XvLnOBVs1M",
