@@ -11,6 +11,7 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet";
 import { cn } from "@/lib/utils";
+import Image from "next/image";
 
 interface MenuItem {
   title: string;
@@ -39,12 +40,13 @@ export default function Header() {
       <div className="mx-auto flex h-14 w-full max-w-5xl items-center justify-between px-4">
         {/* Logo / Name (opcional) */}
         <div className="w-full h-full flex items-center justify-center">
-          <img
+          <Image
             src="/holidays.webp"
             alt="holidays logo"
             className="object-contain z-10 w-full h-full"
-            loading="eager"
             fetchPriority="high"
+            width={100}
+            height={100}
           />
         </div>
 
