@@ -17,18 +17,14 @@ export default function Home() {
         <EmberParticles />
         <PersonalData />
         <Experience />
-        <FadeIn>
-          <FeaturedProduct />
-        </FadeIn>
-        <FadeIn>
-          <Proyects />
-        </FadeIn>
-        <FadeIn>
-          <Skills />
-        </FadeIn>
-        <FadeIn>
-          <Contact />
-        </FadeIn>
+
+        <FeaturedProduct />
+
+        <Proyects />
+
+        <Skills />
+
+        <Contact />
       </main>
       <Footer />
     </>

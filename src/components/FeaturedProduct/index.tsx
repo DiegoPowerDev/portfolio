@@ -46,9 +46,11 @@ export default function FeaturedProduct() {
   return (
     <div className="max-w-5xl w-full flex flex-col gap-6 px-4">
       {/* Section Title */}
-      <div className="flex items-center gap-2 text-lime-400">
+      <div className="flex items-center gap-2 text-yellow-400 ">
         <Rocket size={22} />
-        <h2 className="text-4xl font-medium">FEATURED PRODUCT</h2>
+        <h2 className="text-4xl font-medium text-shadow-yellow-400 text-shadow-lg">
+          FEATURED PRODUCT
+        </h2>
       </div>
 
       <p className="text-neutral-400 max-w-2xl">
@@ -61,15 +63,15 @@ export default function FeaturedProduct() {
           whileHover={{ y: -4 }}
           transition={{ duration: 0.25, ease: "easeOut" }}
           className={cn(
-            "group relative overflow-hidden rounded-2xl border border-lime-400/30",
-            "bg-gradient-to-br from-[#0F1318] to-[#0a0e12]",
-            "hover:shadow-[0_0_40px_12px_rgba(163,230,53,0.18)]",
-            "hover:border-lime-400/60 transition-all duration-300",
+            "group relative overflow-hidden rounded-2xl border border-yellow-400/30",
+            "bg-zinc-950/40",
+            "hover:shadow-[0_0_40px_12px_rgba(253,199,0,0.4)]",
+            "hover:border-yellow-400/60 transition-all duration-300",
           )}
         >
           {/* SaaS Product Badge */}
           <div className="absolute top-4 right-4 z-20">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-lime-400/10 border border-lime-400/40 px-3 py-1 text-xs font-semibold text-lime-400 backdrop-blur-sm">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-yellow-400/10 border border-yellow-400/40 px-3 py-1 text-xs font-semibold text-yellow-400 backdrop-blur-sm">
               <Sparkles size={12} />
               SaaS Product
             </span>
@@ -118,7 +120,7 @@ export default function FeaturedProduct() {
                     e.stopPropagation();
                     prev();
                   }}
-                  className="p-1.5 rounded-full bg-black/50 text-white hover:bg-lime-400 hover:text-black transition-colors backdrop-blur-sm"
+                  className="p-1.5 rounded-full bg-black/50 text-white hover:bg-yellow-400 hover:text-black transition-colors backdrop-blur-sm"
                   aria-label="Previous image"
                 >
                   <ChevronLeft size={18} />
@@ -135,7 +137,7 @@ export default function FeaturedProduct() {
                       className={cn(
                         "w-2 h-2 rounded-full transition-all duration-300",
                         current === index
-                          ? "bg-lime-400 w-5"
+                          ? "bg-yellow-400 w-5"
                           : "bg-white/40 hover:bg-white/70",
                       )}
                       aria-label={`Go to slide ${index + 1}`}
@@ -148,7 +150,7 @@ export default function FeaturedProduct() {
                     e.stopPropagation();
                     next();
                   }}
-                  className="p-1.5 rounded-full bg-black/50 text-white hover:bg-lime-400 hover:text-black transition-colors backdrop-blur-sm"
+                  className="p-1.5 rounded-full bg-black/50 text-white hover:bg-yellow-400 hover:text-black transition-colors backdrop-blur-sm"
                   aria-label="Next image"
                 >
                   <ChevronRight size={18} />
@@ -159,17 +161,17 @@ export default function FeaturedProduct() {
             {/* ========== CONTENT ========== */}
             <div className="flex flex-col justify-center p-6 md:p-8 gap-5 relative">
               <Image
-                src="/trendly-icon.webp"
+                src="/trendly-background.webp"
                 alt="trendly logo"
-                width={50}
-                height={50}
-                className="absolute opacity-30 w-5/6 h-5/6"
+                width={550}
+                height={550}
+                className="absolute opacity-30 w-full h-auto object-contain"
               />
               <div>
                 <h3 className="text-3xl font-semibold text-white mb-1">
                   Trendly Studio
                 </h3>
-                <p className="text-lime-400/90 text-sm font-medium">
+                <p className="text-yellow-400/90 text-sm font-medium">
                   Multi-network social publishing platform
                 </p>
               </div>
@@ -183,19 +185,19 @@ export default function FeaturedProduct() {
               {/* Key Features */}
               <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm text-neutral-400">
                 <li className="flex items-center gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-lime-400" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-yellow-400" />
                   Multi-network publishing
                 </li>
                 <li className="flex items-center gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-lime-400" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-yellow-400" />
                   Calendar & scheduling
                 </li>
                 <li className="flex items-center gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-lime-400" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-yellow-400" />
                   AI captions & images
                 </li>
                 <li className="flex items-center gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-lime-400" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-yellow-400" />
                   Team roles & permissions
                 </li>
               </ul>
@@ -211,7 +213,7 @@ export default function FeaturedProduct() {
                 ].map((tech) => (
                   <span
                     key={tech}
-                    className="text-xs px-2.5 py-0.5 rounded-full border border-lime-400/25 text-lime-400/90"
+                    className="text-xs px-2.5 py-0.5 rounded-full border border-yellow-400/25 text-yellow-400/90"
                   >
                     {tech}
                   </span>
@@ -223,7 +225,7 @@ export default function FeaturedProduct() {
                   href="https://trendly.studio"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 h-10 px-6 rounded-lg font-semibold bg-lime-400 text-black hover:bg-lime-300 transition-colors"
+                  className="inline-flex items-center gap-2 h-10 px-6 rounded-lg font-semibold bg-yellow-400 text-black hover:bg-yellow-300 transition-colors"
                 >
                   <ExternalLink size={16} />
                   Visit Trendly Studio
@@ -236,7 +238,7 @@ export default function FeaturedProduct() {
 
       {/* ========== LIGHTBOX (Dialog) ========== */}
       <Dialog open={isLightboxOpen} onOpenChange={setIsLightboxOpen}>
-        <DialogContent className="max-w-5xl w-[95vw] p-0 bg-black/95 border-neutral-400 border-2 overflow-hidden">
+        <DialogContent className="max-w-5xl w-[95vw] p-4 bg-black/95 border-neutral-400 border-2 overflow-hidden">
           <DialogTitle className="sr-only">
             Trendly Studio screenshot {current + 1}
           </DialogTitle>
@@ -254,14 +256,14 @@ export default function FeaturedProduct() {
             {/* Navigation arrows inside lightbox */}
             <button
               onClick={prev}
-              className="absolute left-3 top-1/2 -translate-y-1/2 z-20 p-2 rounded-full bg-black/60 text-white hover:bg-lime-400 hover:text-black transition-colors"
+              className="absolute left-3 top-1/2 -translate-y-1/2 z-20 p-2 rounded-full bg-black/60 text-white hover:bg-yellow-400 hover:text-black transition-colors"
               aria-label="Previous image"
             >
               <ChevronLeft size={22} />
             </button>
             <button
               onClick={next}
-              className="absolute right-3 top-1/2 -translate-y-1/2 z-20 p-2 rounded-full bg-black/60 text-white hover:bg-lime-400 hover:text-black transition-colors"
+              className="absolute right-3 top-1/2 -translate-y-1/2 z-20 p-2 rounded-full bg-black/60 text-white hover:bg-yellow-400 hover:text-black transition-colors"
               aria-label="Next image"
             >
               <ChevronRight size={22} />
@@ -276,7 +278,7 @@ export default function FeaturedProduct() {
                   className={cn(
                     "w-2.5 h-2.5 rounded-full transition-all duration-300",
                     current === index
-                      ? "bg-lime-400 w-6"
+                      ? "bg-yellow-400 w-6"
                       : "bg-white/40 hover:bg-white/70",
                   )}
                   aria-label={`Go to slide ${index + 1}`}
