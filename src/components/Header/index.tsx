@@ -44,7 +44,7 @@ export default function Header() {
             src="/holidays.webp"
             alt="holidays logo"
             className="object-contain z-10 w-full h-full"
-            fetchPriority="high"
+            priority
             width={100}
             height={100}
           />

@@ -166,12 +166,19 @@ export default function FeaturedProduct() {
               <Image
                 src="/trendly-background.webp"
                 alt="trendly logo"
-                width={550}
-                height={550}
+                width={700}
+                height={700}
                 className="absolute opacity-30 w-full h-auto object-contain"
               />
               <div>
-                <h3 className="text-3xl font-semibold text-white mb-1">
+                <h3 className="text-3xl flex items-center font-semibold text-white mb-1">
+                  <Image
+                    src="/trendly-icon.webp"
+                    alt="trendly logo"
+                    height={40}
+                    width={40}
+                    className="object-contain h-10 w-auto"
+                  />
                   Trendly Studio
                 </h3>
                 <p className="text-yellow-400/90 text-sm font-medium">
