@@ -36,6 +36,7 @@ const en = {
         ", a multi-network social publishing SaaS with AI, subscriptions and a multi-tenant team model. I have also worked remotely with US clients, delivering measurable improvements in performance, SEO and user experience, plus solid WordPress work.",
     },
     downloadCv: "Download CV",
+    cvFile: { href: "/CV-en.pdf", name: "Diego Torres - CV.pdf" },
     contactMe: "Contact me",
     founder: "Founder",
     highlights: [

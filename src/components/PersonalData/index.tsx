@@ -72,8 +72,8 @@ export default function PersonalData({ t }: { t: Dictionary["about"] }) {
             style={{ ["--d" as string]: "320ms" }}
           >
             <a
-              href="/CV.pdf"
-              download="CV.pdf"
+              href={t.cvFile.href}
+              download={t.cvFile.name}
               className="inline-flex h-11 items-center gap-2 rounded-xl bg-brand px-5 font-semibold text-white shadow-lg shadow-orange-500/30 transition hover:brightness-110"
             >
               <Download size={16} />

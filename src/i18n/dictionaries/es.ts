@@ -39,6 +39,7 @@ const es: typeof en = {
         ", un SaaS para publicar en varias redes sociales con IA, suscripciones y un modelo multiempresa con equipos. También he trabajado en remoto con clientes de EE. UU., logrando mejoras medibles en rendimiento, SEO y experiencia de usuario, además de un trabajo sólido en WordPress.",
     },
     downloadCv: "Descargar CV",
+    cvFile: { href: "/CV-es.pdf", name: "Diego Torres Pacherres - CV.pdf" },
     contactMe: "Contáctame",
     founder: "Fundador",
     highlights: [
