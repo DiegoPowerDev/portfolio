@@ -1,59 +1,40 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { HOLIDAY_MODE } from "@/content/season";
 
 /* ──────────────────────────────────────────────
    CONFIG — modifica aquí todo lo que quieras
    ────────────────────────────────────────────── */
 
-const CONFIG = {
-  // Cantidad de partículas
+/** Navidad: tu nieve original (blanca, cayendo) */
+const SNOW = {
   particleCount: 55,
-
-  // Color (RGB separado para poder controlar el alpha)
-  // lime-400 → "163, 230, 53"
-  // white    → "255, 255, 255"
   color: "255, 255, 255",
-
-  // Opacidad máxima de cada partícula (0–1)
   maxOpacity: 0.8,
-
-  // Dirección vertical
-  // "up"   → suben
-  // "down" → bajan
   direction: "down",
-
-  // Velocidad vertical (mínimo y máximo)
-  speedY: {
-    min: 0.4,
-    max: 1.2, // 0.4 + 0.8
-  },
-
-  // Drift horizontal (oscilación lateral)
-  driftX: {
-    min: -2,
-    max: 2, // (Math.random() - 0.5) * 0.6
-  },
-
-  // Tamaño de las partículas
-  size: {
-    min: 0.5,
-    max: 4.5, // 1 + 2.5
-  },
-
-  // Vida de cada partícula (segundos aproximados)
-  life: {
-    min: 6,
-    max: 12, // 6 + 6
-  },
-
-  // Fade in / fade out (porcentaje de la vida)
-  fadeInUntil: 0.15, // 0–15% → aparece
-  fadeOutFrom: 0.7, // 70–100% → desaparece
-
-  // Spawn offset (cuánto más allá del borde aparecen)
+  speedY: { min: 0.4, max: 1.2 },
+  driftX: { min: -2, max: 2 },
+  size: { min: 0.5, max: 4.5 },
+  life: { min: 6, max: 12 },
+  fadeInUntil: 0.15,
+  fadeOutFrom: 0.7,
   spawnOffset: 100,
 };
+
+/** Resto del año: motas doradas que suben (colores de marca) */
+const MOTES = {
+  ...SNOW,
+  particleCount: 36,
+  color: "251, 191, 36",
+  maxOpacity: 0.55,
+  direction: "up",
+  speedY: { min: 0.2, max: 0.6 },
+  driftX: { min: -0.6, max: 0.6 },
+  size: { min: 0.8, max: 2.6 },
+};
+
+const CONFIG = HOLIDAY_MODE ? SNOW : MOTES;
 
 /* ────────────────────────────────────────────── */
 
@@ -183,7 +164,7 @@ export default function EmberParticles() {
   return (
     <canvas
       ref={canvasRef}
-      className="pointer-events-none fixed inset-0 z-50"
+      className="pointer-events-none fixed inset-0 -z-[5]"
       aria-hidden="true"
     />
   );

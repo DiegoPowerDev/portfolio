@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 
-const SECTION_IDS = ["about", "experience", "featured", "skills", "contact"];
+const SECTION_IDS = ["about", "experience", "featured", "projects", "skills", "contact"];
 
 export default function useSection() {
   const [section, setSection] = useState("#about");

@@ -1,303 +1,167 @@
 "use client";
 
-import { useState, useEffect, CSSProperties } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import {
-  ExternalLink,
-  Rocket,
-  Sparkles,
-  ChevronLeft,
-  ChevronRight,
-  X,
-  Expand,
-} from "lucide-react";
+import { useState } from "react";
+import { Check, ExternalLink, Expand, Rocket, Sparkles } from "lucide-react";
 import Image from "next/image";
 import FadeIn from "../animations/fade-in";
-import { cn } from "@/lib/utils";
+import SectionTitle from "../SectionTitle";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
+import Highlight from "../SectionTitle/Highlight";
+import type { Dictionary } from "@/i18n";
 
-const images = [
-  "/trendly.webp",
-  "/trendly2.webp",
-  "/trendly3.webp",
-  "/trendly4.webp",
+// Video promocional generado con HyperFrames (proyecto ~/Desktop/Proyectos/portfolio-video)
+const PROMO_VIDEO = "/trendly-promo.mp4";
+const PROMO_POSTER = "/trendly-promo-poster.jpg";
+
+const stack = [
+  "Next.js",
+  "React",
+  "TypeScript",
+  "Firebase",
+  "PayPal",
+  "Cloudflare R2",
+  "Gemini",
+  "OAuth 2.0",
 ];
 
-export default function FeaturedProduct() {
-  const [current, setCurrent] = useState(0);
-  const [isPaused, setIsPaused] = useState(false);
+const prices = ["$0", "$19", "$49"];
+
+export default function FeaturedProduct({ t }: { t: Dictionary["featured"] }) {
+  const features = t.features;
+  const plans = t.plans.map((name, i) => ({ name, price: prices[i] }));
   const [isLightboxOpen, setIsLightboxOpen] = useState(false);
 
-  // Auto-play (solo cuando el lightbox está cerrado)
-  useEffect(() => {
-    if (isPaused || isLightboxOpen) return;
-
-    const interval = setInterval(() => {
-      setCurrent((prev) => (prev + 1) % images.length);
-    }, 4000);
-
-    return () => clearInterval(interval);
-  }, [isPaused, isLightboxOpen]);
-
-  const next = () => setCurrent((prev) => (prev + 1) % images.length);
-  const prev = () =>
-    setCurrent((prev) => (prev - 1 + images.length) % images.length);
-
   return (
-    <div id="featured" className="max-w-5xl w-full flex flex-col gap-6 px-4">
-      {/* Section Title */}
-      <div className="flex items-center gap-2 text-yellow-400 ">
-        <Rocket size={22} />
-        <h2
-          className="text-4xl font-medium"
-          style={{ textShadow: "0px 12px 20px #facc15" }}
-        >
-          FEATURED PRODUCT
-        </h2>
-      </div>
+    <section id="featured" className="flex w-full max-w-6xl flex-col gap-10">
+      <SectionTitle
+        icon={Rocket}
+        eyebrow={t.eyebrow}
+        title={<Highlight text={t.title} />}
+        description={t.description}
+      />
 
-      <p className="text-neutral-400 max-w-2xl">
-        My own SaaS product currently live and available for sale.
-      </p>
-
-      {/* Main Product Card */}
       <FadeIn>
-        <motion.div
-          whileHover={{ y: -4 }}
-          transition={{ duration: 0.25, ease: "easeOut" }}
-          className={cn(
-            "group relative overflow-hidden rounded-2xl border border-yellow-400/30",
-            "bg-zinc-950/40",
-            "hover:shadow-[0_0_40px_12px_rgba(253,199,0,0.4)]",
-            "hover:border-yellow-400/60 transition-all duration-300",
-          )}
-        >
-          {/* SaaS Product Badge */}
-          <div className="absolute top-4 right-4 z-20">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-yellow-400/10 border border-yellow-400/40 px-3 py-1 text-xs font-semibold text-yellow-400 backdrop-blur-sm">
-              <Sparkles size={12} />
-              SaaS Product
-            </span>
-          </div>
-
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-0">
-            {/* ========== CAROUSEL ========== */}
-            <div
-              className="relative aspect-video lg:aspect-auto lg:min-h-[340px] bg-neutral-900 overflow-hidden cursor-zoom-in"
-              onMouseEnter={() => setIsPaused(true)}
-              onMouseLeave={() => setIsPaused(false)}
+        <div className="mk-glow-border w-full rounded-3xl shadow-2xl shadow-orange-950/40">
+          <div
+            aria-hidden
+            className="pointer-events-none absolute -top-40 -right-32 h-96 w-96 bg-[radial-gradient(closest-side,rgba(251,146,60,0.25),transparent)]"
+          />
+          <div className="relative grid grid-cols-1 lg:grid-cols-2">
+            {/* Video promocional */}
+            <button
+              type="button"
+              onClick={() => setIsLightboxOpen(true)}
+              aria-label={t.watchVideo}
+              className="group relative m-px flex cursor-zoom-in items-center overflow-hidden rounded-t-[23px] bg-[#0a0807] lg:min-h-[420px] lg:rounded-tr-none lg:rounded-l-[23px]"
             >
-              <AnimatePresence mode="wait">
-                <motion.div
-                  key={current}
-                  initial={{ opacity: 0, x: 40 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  exit={{ opacity: 0, x: -40 }}
-                  transition={{ duration: 0.4, ease: "easeInOut" }}
-                  className="absolute inset-0"
-                  onClick={() => setIsLightboxOpen(true)}
-                >
-                  <Image
-                    src={images[current]}
-                    alt={`Trendly Studio screenshot ${current + 1}`}
-                    fill
-                    className="object-contain p-2"
-                    sizes="(max-width: 1024px) 100vw, 50vw"
-                    priority={current === 0}
-                  />
-                </motion.div>
-              </AnimatePresence>
-
-              {/* Expand hint icon */}
-              <div className="absolute top-3 left-3 z-10 p-1.5 rounded-full bg-black/50 text-white/80 pointer-events-none">
-                <Expand size={14} />
-              </div>
-
-              {/* Gradient overlay */}
-              <div className="absolute inset-0 bg-gradient-to-t from-[#0F1318]/70 via-transparent to-transparent lg:bg-gradient-to-r lg:from-transparent lg:to-[#0F1318]/30 pointer-events-none" />
-
-              {/* Controls */}
-              <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-10 flex items-center gap-6">
-                <button
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    prev();
-                  }}
-                  className="p-1.5 rounded-full bg-black/50 text-white hover:bg-yellow-400 hover:text-black transition-colors backdrop-blur-sm"
-                  aria-label="Previous image"
-                >
-                  <ChevronLeft size={18} />
-                </button>
-
-                <div className="flex gap-1.5">
-                  {images.map((_, index) => (
-                    <button
-                      key={index}
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        setCurrent(index);
-                      }}
-                      className={cn(
-                        "w-2 h-2 rounded-full transition-all duration-300",
-                        current === index
-                          ? "bg-yellow-400 w-5"
-                          : "bg-white/40 hover:bg-white/70",
-                      )}
-                      aria-label={`Go to slide ${index + 1}`}
-                    />
-                  ))}
-                </div>
-
-                <button
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    next();
-                  }}
-                  className="p-1.5 rounded-full bg-black/50 text-white hover:bg-yellow-400 hover:text-black transition-colors backdrop-blur-sm"
-                  aria-label="Next image"
-                >
-                  <ChevronRight size={18} />
-                </button>
-              </div>
-            </div>
-
-            {/* ========== CONTENT ========== */}
-            <div className="flex flex-col justify-center p-6 md:p-8 gap-5 relative">
-              <Image
-                src="/trendly-background.webp"
-                alt="trendly logo"
-                width={700}
-                height={700}
-                className="absolute opacity-30 w-full h-auto object-contain"
+              <video
+                src={PROMO_VIDEO}
+                poster={PROMO_POSTER}
+                autoPlay
+                muted
+                loop
+                playsInline
+                preload="metadata"
+                aria-hidden
+                className="aspect-video w-full object-contain"
               />
-              <div>
-                <h3 className="text-3xl flex items-center font-semibold text-white mb-1">
+              <span className="pointer-events-none absolute top-3 left-3 z-10 rounded-full bg-black/50 p-1.5 text-white/80 transition group-hover:bg-amber-400 group-hover:text-black">
+                <Expand size={14} />
+              </span>
+            </button>
+
+            {/* Contenido */}
+            <div className="flex flex-col justify-center gap-5 p-6 md:p-8">
+              <div className="flex items-start justify-between gap-3">
+                <div className="flex items-center gap-3">
                   <Image
                     src="/trendly-icon.webp"
-                    alt="trendly logo"
-                    height={40}
-                    width={40}
-                    className="object-contain h-10 w-auto"
+                    alt={t.logoAlt}
+                    height={48}
+                    width={48}
+                    className="h-12 w-12 rounded-xl object-contain"
                   />
-                  Trendly Studio
-                </h3>
-                <p className="text-yellow-400/90 text-sm font-medium">
-                  Multi-network social publishing platform
-                </p>
+                  <div>
+                    <h3 className="text-2xl font-bold text-white">
+                      Trendly<span className="text-brand">Studio</span>
+                    </h3>
+                    <p className="text-sm text-white/55">{t.subtitle}</p>
+                  </div>
+                </div>
+                <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-amber-400/30 bg-amber-400/10 px-3 py-1 text-xs font-semibold text-amber-200">
+                  <Sparkles size={12} />
+                  {t.badge}
+                </span>
               </div>
-              <p className="text-neutral-300 leading-relaxed text-[15px]">
-                A SaaS platform built for teams and agencies to create,
-                schedule, and publish content across Facebook, Instagram,
-                LinkedIn, YouTube, and TikTok from a single place. It includes a
-                content calendar, bulk publishing, team roles, and AI-powered
-                caption and image generation.
+
+              <p className="text-[15px] leading-relaxed text-white/70">
+                {t.summary}
               </p>
-              {/* Key Features */}
-              <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm text-neutral-400">
-                <li className="flex items-center gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-yellow-400" />
-                  Multi-network publishing
-                </li>
-                <li className="flex items-center gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-yellow-400" />
-                  Calendar & scheduling
-                </li>
-                <li className="flex items-center gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-yellow-400" />
-                  AI captions & images
-                </li>
-                <li className="flex items-center gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-yellow-400" />
-                  Team roles & permissions
-                </li>
+
+              <ul className="grid grid-cols-1 gap-2 text-sm text-white/80 sm:grid-cols-2">
+                {features.map((f) => (
+                  <li key={f} className="flex items-start gap-2">
+                    <span className="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-brand text-white">
+                      <Check size={11} strokeWidth={3} />
+                    </span>
+                    {f}
+                  </li>
+                ))}
               </ul>
-              {/* Tech Stack */}
+
+              <div className="flex gap-2">
+                {plans.map((p) => (
+                  <div key={p.name} className="surface-inset flex-1 px-3 py-2 text-center">
+                    <p className="text-xs text-white/50">{p.name}</p>
+                    <p className="font-bold text-white">
+                      {p.price}
+                      <span className="text-xs font-normal text-white/40">{t.perMonth}</span>
+                    </p>
+                  </div>
+                ))}
+              </div>
+
               <div className="flex flex-wrap gap-1.5">
-                {[
-                  "Next.js",
-                  "TypeScript",
-                  "Firebase",
-                  "Stripe",
-                  "AI",
-                  "Cloudflare R2",
-                ].map((tech) => (
+                {stack.map((tech) => (
                   <span
                     key={tech}
-                    className="text-xs px-2.5 py-0.5 rounded-full border border-yellow-400/25 text-yellow-400/90"
+                    className="rounded-full border border-white/10 bg-white/5 px-2.5 py-0.5 text-xs text-white/70"
                   >
                     {tech}
                   </span>
                 ))}
               </div>
-              {/* CTA */}
-              <div className="pt-2">
-                <a
-                  href="https://trendly.studio"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 h-10 px-6 rounded-lg font-semibold bg-yellow-400 text-black hover:bg-yellow-300 transition-colors"
-                >
-                  <ExternalLink size={16} />
-                  Visit Trendly Studio
-                </a>
-              </div>
+
+              <a
+                href="https://trendly.studio"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex h-11 w-fit items-center gap-2 rounded-xl bg-brand px-6 font-semibold text-white shadow-lg shadow-orange-500/30 transition hover:brightness-110"
+              >
+                <ExternalLink size={16} />
+                {t.visit}
+              </a>
             </div>
           </div>
-        </motion.div>
+        </div>
       </FadeIn>
 
-      {/* ========== LIGHTBOX (Dialog) ========== */}
+      {/* Visor */}
       <Dialog open={isLightboxOpen} onOpenChange={setIsLightboxOpen}>
-        <DialogContent className="max-w-5xl w-[95vw] p-4 bg-black/95 border-neutral-400 border-2 overflow-hidden">
-          <DialogTitle className="sr-only">
-            Trendly Studio screenshot {current + 1}
-          </DialogTitle>
-
-          <div className="relative w-full aspect-video max-h-[85vh]">
-            <Image
-              src={images[current]}
-              alt={`Trendly Studio screenshot ${current + 1}`}
-              fill
-              className="object-contain"
-              sizes="95vw"
-              priority
-            />
-
-            {/* Navigation arrows inside lightbox */}
-            <button
-              onClick={prev}
-              className="absolute left-3 top-1/2 -translate-y-1/2 z-20 p-2 rounded-full bg-black/60 text-white hover:bg-yellow-400 hover:text-black transition-colors"
-              aria-label="Previous image"
-            >
-              <ChevronLeft size={22} />
-            </button>
-            <button
-              onClick={next}
-              className="absolute right-3 top-1/2 -translate-y-1/2 z-20 p-2 rounded-full bg-black/60 text-white hover:bg-yellow-400 hover:text-black transition-colors"
-              aria-label="Next image"
-            >
-              <ChevronRight size={22} />
-            </button>
-
-            {/* Dots */}
-            <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-20 flex gap-2">
-              {images.map((_, index) => (
-                <button
-                  key={index}
-                  onClick={() => setCurrent(index)}
-                  className={cn(
-                    "w-2.5 h-2.5 rounded-full transition-all duration-300",
-                    current === index
-                      ? "bg-yellow-400 w-6"
-                      : "bg-white/40 hover:bg-white/70",
-                  )}
-                  aria-label={`Go to slide ${index + 1}`}
-                />
-              ))}
-            </div>
-          </div>
+        <DialogContent className="w-[95vw] max-w-5xl overflow-hidden border border-white/10 bg-[#0d0a08] p-4">
+          <DialogTitle className="sr-only">{t.videoTitle}</DialogTitle>
+          <video
+            src={PROMO_VIDEO}
+            poster={PROMO_POSTER}
+            autoPlay
+            muted
+            loop
+            playsInline
+            controls
+            className="aspect-video max-h-[85vh] w-full rounded-xl bg-black"
+          />
         </DialogContent>
       </Dialog>
-    </div>
+    </section>
   );
 }

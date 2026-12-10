@@ -1,6 +1,6 @@
 # Diego Torres
 
-> Full Stack Developer specialized in React, Next.js and WordPress. Founder & CEO of Trendly Studio. Available for remote Frontend / Full Stack roles.
+> Full Stack Developer specialized in React, Next.js and TypeScript. Founder of Trendly Studio, a live SaaS he designed, built and launched on his own. Available for remote Frontend / Full Stack roles.
 
 Diego Torres is a Full Stack Developer focused on building fast, scalable and SEO-optimized web applications. He specializes in React and Next.js on the frontend, with strong experience in WordPress, performance optimization, Core Web Vitals and digital marketing integrations (Google Ads, Google Analytics). He has worked remotely with US-based clients, delivering measurable improvements in performance, SEO and user experience.
 
@@ -13,27 +13,31 @@ Location: Peru (open to remote worldwide).
 - [Trendly Studio](https://trendly.studio): His own SaaS product, live and selling
 - [GitHub](https://github.com/DiegoPowerDev): Source code and personal projects
 - [LinkedIn](https://www.linkedin.com/in/diego-torres-developer): Professional profile
-- [Email](mailto:diegopacherres15@gmail.com): Direct contact
+- [Contact form](https://www.diego-torres.dev/#contact): Direct contact
+- [Portfolio in Spanish](https://www.diego-torres.dev/es): Spanish version
 
 ## Primary skills
 
 - Frontend: React, Next.js, TypeScript, Tailwind CSS, HTML, CSS, JavaScript
-- Backend: Node.js, NestJS, PHP, Laravel, Firebase
+- Backend: Node.js, NestJS, PHP, Laravel, Firebase (Firestore, security rules)
+- SaaS & integrations: OAuth 2.0, Meta / TikTok / YouTube / LinkedIn APIs, PayPal subscriptions and webhooks, Cloudflare R2
+- AI: Gemini API (text and image generation), Claude and Claude Code (AI-assisted development), generative AI features with quotas and content-safety controls
 - CMS: WordPress (Gutenberg, Elementor, WooCommerce)
 - Databases: PostgreSQL, MySQL, MongoDB, Firebase
 - Performance & SEO: Core Web Vitals, technical SEO, page speed optimization
 - Marketing / Analytics: Google Ads, Google Analytics, conversion tracking
-- Tools: GitHub, Docker, Cloudflare, Cloudinary, Postman
+- Tools: GitHub, Vercel, Docker, Playwright, Cloudflare, Cloudinary, Postman
 
 ## Experience
 
+- Founder & Full Stack Developer, Trendly Studio (Oct 2026 – present): Built and launched a multi-tenant SaaS (Next.js, TypeScript, Firebase) with role-based teams, publishing to 5 social networks via their official APIs, PayPal subscription billing with webhooks, AI captions and images (Gemini) with quotas and content-safety controls, a bilingual marketing site and an internal admin panel.
 - Web Programmer (Contractor), TrainBeyond (US, Oil & Gas): Improved Core Web Vitals, SEO and performance. Built interactive training modules and industry sections.
 - Web Programmer, Consorcio DHMont (Peru): Managed and optimized multiple WordPress sites. Led redesign and SEO improvements for Bidmont Villa. Implemented WooCommerce + OpenPay.
 - Full Stack Developer, Neon House Led (Peru): Led a small team building production websites with Next.js and Laravel. Set up CI/CD and automated emails.
 
 ## Own product
 
-- [Trendly Studio](https://trendly.studio): Multi-network social publishing SaaS (Facebook, Instagram, LinkedIn, YouTube, TikTok) with content calendar, bulk publishing, team roles and AI captions & image generation. Built with Next.js, TypeScript, Firebase, Stripe and Cloudflare R2. Plans: Free, Basic $19/mo, Premium $39/mo.
+- [Trendly Studio](https://trendly.studio): Multi-network social publishing SaaS (Facebook, Instagram, LinkedIn, YouTube, TikTok) with content calendar, bulk publishing, team roles and AI captions & image generation. Built with Next.js, React, TypeScript, Firebase, PayPal and Cloudflare R2. Plans: Free, Basic $19/mo, Premium $49/mo.
 
 ## Selected projects
 

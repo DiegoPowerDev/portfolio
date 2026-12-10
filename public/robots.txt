@@ -3,7 +3,7 @@ User-agent: *
 Allow: /
 
 # Host
-Host: https://diegotorres-portfoliodev.vercel.app
+Host: https://www.diego-torres.dev
 
 # Sitemaps
-Sitemap: https://diegotorres-portfoliodev.vercel.app/sitemap.xml
+Sitemap: https://www.diego-torres.dev/sitemap.xml

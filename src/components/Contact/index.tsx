@@ -1,7 +1,10 @@
 "use client";
 
 import { useState } from "react";
-import { Mail, Send, Loader2, CheckCircle2 } from "lucide-react";
+import { Mail, Send, Loader2, CheckCircle2, Clock, Globe2, MapPin } from "lucide-react";
+import Highlight from "../SectionTitle/Highlight";
+import type { Dictionary } from "@/i18n";
+import SectionTitle from "../SectionTitle";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -9,7 +12,12 @@ import { toast } from "react-hot-toast";
 
 type Status = "idle" | "loading" | "success" | "error";
 
-export default function Contact() {
+const LINKEDIN_URL = "https://www.linkedin.com/in/diego-torres-developer";
+
+// Sin correo a la vista: los bots lo recogen para spam. Se contacta por el formulario o LinkedIn.
+const INFO_ICONS = { location: MapPin, work: Globe2, response: Clock } as const;
+
+export default function Contact({ t }: { t: Dictionary["contact"] }) {
   const [status, setStatus] = useState<Status>("idle");
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
@@ -34,60 +42,72 @@ export default function Contact() {
         const data = await res.json();
 
         if (!res.ok) {
-          throw new Error(data.error || "Failed to send message");
+          throw new Error(data.error || t.failed);
         }
         setStatus("success");
-      } catch (error: any) {
+      } catch (error) {
         setStatus("error");
+        throw error; // para que el aviso muestre el error y no "enviado"
       }
     };
     toast.promise(sendEmail(), {
-      loading: "Sending message......",
-      success: "Message sent, I will get in touch with you shortly.!",
-      error: (err: { message: string }) => `Error: ${err.message}`,
+      loading: t.toastLoading,
+      success: t.toastSuccess,
+      error: (err: { message: string }) => `${t.toastError}: ${err.message}`,
     });
   }
 
   return (
-    <div id="contact" className="max-w-5xl w-full flex flex-col gap-4 px-4">
-      <div className="flex items-center gap-2 text-lime-400">
-        <Mail size={20} />
-        <h2
-          className="text-4xl font-medium"
-          style={{ textShadow: "0px 12px 20px #a3e635" }}
-        >
-          CONTACT ME
-        </h2>
-      </div>
-      <p className=" ">
-        Open to remote opportunities and freelance projects. I reply within 24
-        hours or less.
-      </p>
+    <section id="contact" className="flex w-full max-w-6xl flex-col gap-10">
+      <SectionTitle
+        icon={Mail}
+        eyebrow={t.eyebrow}
+        title={<Highlight text={t.title} />}
+        description={t.description}
+      />
+
+      <div className="grid gap-5 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)]">
+      <ul className="surface flex flex-col gap-5 p-6">
+        {t.info.map((item) => {
+          const Icon = INFO_ICONS[item.key as keyof typeof INFO_ICONS] ?? Mail;
+          return (
+            <li key={item.key} className="flex items-center gap-3">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-amber-400/20 bg-amber-400/10 text-amber-300">
+                <Icon size={18} />
+              </span>
+              <span className="min-w-0">
+                <span className="block text-xs text-white/50">{item.label}</span>
+                <span className="block font-medium text-white">{item.value}</span>
+              </span>
+            </li>
+          );
+        })}
+      </ul>
 
       {status === "success" ? (
-        <div className="flex items-center gap-3 rounded-xl border border-lime-400/30 bg-lime-400/5 p-6 text-lime-400">
+        <div className="surface flex items-center gap-3 p-6 text-emerald-200">
           <CheckCircle2 size={20} />
           <p className="text-sm">
-            Message sent — thanks for reaching out. <br />I will get in touch
-            with you shortly.
+            {t.successBefore} <br />
+            {t.successAfter}
           </p>
         </div>
       ) : (
         <form
           onSubmit={handleSubmit}
-          className="flex flex-col gap-4 max-w-2xl p-4"
+          className="surface flex flex-col gap-4 p-6"
         >
           <div className="grid sm:grid-cols-2 gap-4">
             <div className="flex flex-col gap-1.5">
-              <label htmlFor="name" className="text-sm ">
-                Name
+              <label htmlFor="name" className="text-sm text-white/70">
+                {t.name}
               </label>
               <Input
                 id="name"
                 name="name"
                 required
-                placeholder="Your name"
-                className="bg-black border-neutral-800 text-white placeholder:text-neutral-600 focus-visible:ring-lime-400/40"
+                placeholder={t.namePlaceholder}
+                className="rounded-xl border-white/10 bg-black/30 text-white placeholder:text-white/30 focus-visible:ring-amber-400/40"
               />
             </div>
             <div className="hidden">
@@ -100,63 +120,64 @@ export default function Contact() {
               />
             </div>
             <div className="flex flex-col gap-1.5">
-              <label htmlFor="email" className="text-sm ">
-                Email
+              <label htmlFor="email" className="text-sm text-white/70">
+                {t.email}
               </label>
               <Input
                 id="email"
                 name="email"
                 type="email"
                 required
-                placeholder="you@email.com"
-                className="bg-black border-neutral-800 text-white placeholder:text-neutral-600 focus-visible:ring-lime-400/40"
+                placeholder={t.emailPlaceholder}
+                className="rounded-xl border-white/10 bg-black/30 text-white placeholder:text-white/30 focus-visible:ring-amber-400/40"
               />
             </div>
           </div>
 
           <div className="flex flex-col gap-1.5">
-            <label htmlFor="message" className="text-sm ">
-              Message
+            <label htmlFor="message" className="text-sm text-white/70">
+              {t.message}
             </label>
             <Textarea
               id="message"
               name="message"
               required
               rows={5}
-              placeholder="Tell me about your project or role..."
-              className="bg-black border-neutral-800 text-white placeholder:text-neutral-600 focus-visible:ring-lime-400/40 resize-none"
+              placeholder={t.messagePlaceholder}
+              className="resize-none rounded-xl border-white/10 bg-black/30 text-white placeholder:text-white/30 focus-visible:ring-amber-400/40"
             />
           </div>
 
           {status === "error" && (
             <p className="text-xs text-red-400">
-              Something went wrong. Please try again or email me directly at
-              <a href="mailto:diegopacherres15@gmail.com" className="underline">
-                diegopacherres15@gmail.com
+              {t.errorBefore}
+              <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer" className="underline">
+                LinkedIn
               </a>
-              .
+              {t.errorAfter}
             </p>
           )}
 
           <Button
             type="submit"
             disabled={status === "loading"}
-            className="w-fit bg-lime-400 text-black hover:bg-lime-400 hover:opacity-80 transition-opacity gap-2 mt-2"
+            className="mt-2 h-11 w-fit gap-2 rounded-xl bg-brand px-6 font-semibold text-white shadow-lg shadow-orange-500/30 transition hover:brightness-110"
           >
             {status === "loading" ? (
               <>
                 <Loader2 size={16} className="animate-spin" />
-                Sending...
+                {t.sending}
               </>
             ) : (
               <>
                 <Send size={16} />
-                Send Message
+                {t.send}
               </>
             )}
           </Button>
         </form>
       )}
-    </div>
+      </div>
+    </section>
   );
 }

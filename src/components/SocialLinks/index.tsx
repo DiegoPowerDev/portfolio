@@ -1,7 +1,6 @@
 import {
   IconBrandGithubFilled,
   IconBrandLinkedinFilled,
-  IconMail,
 } from "@tabler/icons-react";
 import { ReactElement } from "react";
 
@@ -16,32 +15,30 @@ const links: LinksInterface[] = [
     name: "Github",
     url: "https://github.com/DiegoPowerDev",
     image: (
-      <IconBrandGithubFilled className="h-10 w-10 hover:scale-125 duration-300" />
+      <IconBrandGithubFilled className="h-5 w-5" />
     ),
   },
   {
     name: "LinkedIn",
     url: "https://www.linkedin.com/in/diego-torres-developer",
     image: (
-      <IconBrandLinkedinFilled className="h-10 w-10 hover:scale-125 duration-300" />
+      <IconBrandLinkedinFilled className="h-5 w-5" />
     ),
-  },
-  {
-    name: "Email",
-    url: "mailto:diegopacherres15@gmail.com",
-    image: <IconMail className="h-10 w-10 hover:scale-125 duration-300" />,
   },
 ];
 
 export default function SocialLinks() {
   return (
-    <ul className="flex gap-4">
+    <ul className="flex gap-2">
       {links.map((e, i) => (
-        <li
-          key={i}
-          className="text-white hover:text-lime-400 transition-colors"
-        >
-          <a aria-label={e.name} href={e.url}>
+        <li key={i}>
+          <a
+            aria-label={e.name}
+            href={e.url}
+            target={e.url.startsWith("http") ? "_blank" : undefined}
+            rel="noopener noreferrer"
+            className="flex h-11 w-11 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-white/80 transition hover:-translate-y-0.5 hover:border-amber-400/40 hover:bg-amber-400/10 hover:text-amber-200"
+          >
             {e.image}
           </a>
         </li>

@@ -1,114 +1,110 @@
-import { BriefcaseBusiness } from "lucide-react";
+import { BriefcaseBusiness, MapPin } from "lucide-react";
 import Image from "next/image";
+import SectionTitle from "../SectionTitle";
+import FadeIn from "../animations/fade-in";
+import { cn } from "@/lib/utils";
+import Highlight from "../SectionTitle/Highlight";
+import type { Dictionary } from "@/i18n";
+
+type ExperienceKey = keyof Dictionary["experience"]["items"];
 
 interface Experience {
+  key: ExperienceKey;
   name: string;
-  role: string;
   image: string;
-  duration: string;
-  location: string;
-  tasks: string[];
+  current?: boolean;
+  /** Logo sobre fondo oscuro (no necesita la placa blanca) */
+  darkLogo?: boolean;
 }
 
+/** Datos fijos; los textos (rol, fechas, tareas) vienen del diccionario */
 const experiences: Experience[] = [
-  {
-    name: "TrainBeyond",
-    role: "Web Programmer (Contractor)",
-    image: "/Trainbeyond.svg",
-    duration: "Apr 2026 – Jul 2026",
-    location: "Houston, TX",
-    tasks: [
-      "Took ownership of a poorly performing website with unresolved SEO issues and significantly improved Core Web Vitals, page speed, and search visibility",
-      "Designed and developed new Industry sections (Logistics, Construction, Manufacturing, Chemical, Oil & Gas) from scratch",
-      "Built interactive training modules including Emergency on Rig Site, Coil Tubing, and Risks & Hazards, with 4 practical exercises per module",
-      "Automated the production deployment process and resolved critical issues related to custom themes, improving the release workflow",
-    ],
-  },
-  {
-    name: "Consorcio DHMont",
-    role: "Web Programmer",
-    image: "/Consorciodhmont.webp",
-    duration: "Oct 2025 – Present",
-    location: "Peru",
-    tasks: [
-      "Managed and improved 7 websites with severe performance and SEO problems",
-      "Redesigned key pages, created new sections, and significantly reduced the number of plugins to improve speed and maintainability",
-      "Led the complete optimization of Bidmont Villa (hotel website): managed Google Ads campaigns, configured Google Analytics, and increased organic traffic.",
-      "Implemented WooCommerce with OpenPay payment integration and successfully migrated multiple sites from Elementor to Gutenberg",
-    ],
-  },
-  {
-    name: "Neon House Led",
-    role: "Full Stack Developer",
-    image: "/nhl.webp",
-    duration: "May 2025 – Aug 2025",
-    location: "Peru",
-    tasks: [
-      "Led a small full-stack development team responsible for two production websites built with Next.js and Laravel",
-      "Developed new sections and fixed critical error handling issues in backend API requests",
-      "Implemented automated email sending using cron jobs",
-      "Set up a continuous deployment pipeline by connecting GitHub to Hostinger, enabling automatic production deployments from a dedicated “production” branch",
-    ],
-  },
+  { key: "trendly", name: "Trendly Studio", image: "/trendly-icon.webp", current: true, darkLogo: true },
+  { key: "trainbeyond", name: "TrainBeyond", image: "/Trainbeyond.svg" },
+  { key: "dhmont", name: "Consorcio DHMont", image: "/Consorciodhmont.webp", current: true },
+  { key: "nhl", name: "Neon House Led", image: "/nhl.webp" },
 ];
 
-export default function Experience() {
+export default function Experience({ t }: { t: Dictionary["experience"] }) {
   return (
-    <div id="experience" className="flex flex-col w-full items-center">
-      <div className="flex flex-col max-w-5xl w-full px-4">
-        <div className="flex items-center gap-2 text-lime-400 mb-10">
-          <BriefcaseBusiness size={20} />
-          <h2
-            style={{ textShadow: "0px 12px 20px #a3e635" }}
-            className="text-4xl font-medium"
-          >
-            EXPERIENCE
-          </h2>
-        </div>
-        <div className="relative">
-          <div className="absolute left-[15px] top-2 bottom-2 w-[2px] bg-lime-500" />
+    <section id="experience" className="flex w-full max-w-6xl flex-col gap-10">
+      <SectionTitle
+        icon={BriefcaseBusiness}
+        eyebrow={t.eyebrow}
+        title={<Highlight text={t.title} />}
+      />
 
-          {experiences.map((exp, i) => (
-            <div key={i} className="relative flex gap-5 pb-10 last:pb-0">
-              <div className="relative z-10 flex-shrink-0 w-8 h-8 rounded-full bg-black border border-neutral-500 flex items-center justify-center">
-                <div className="w-2 h-2 rounded-full bg-lime-400" />
+      <div className="relative">
+        <div className="absolute top-2 bottom-2 left-[15px] w-[2px] rounded-full bg-gradient-to-b from-orange-400 via-amber-400/60 to-transparent" />
+
+        {experiences.map((base, i) => {
+          const exp = { ...base, ...t.items[base.key] };
+          return (
+          <FadeIn key={exp.name} delay={i * 0.05} className="!items-stretch">
+            <div className="relative flex gap-5 pb-8 last:pb-0">
+              <div className="relative z-10 flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full border border-amber-400/40 bg-[#14110f]">
+                <div
+                  className={cn(
+                    "h-2.5 w-2.5 rounded-full bg-brand",
+                    exp.current && "shadow-[0_0_12px_rgba(251,146,60,0.9)]",
+                  )}
+                />
               </div>
 
-              <div className="flex-1">
-                <div className="flex items-baseline justify-between flex-wrap gap-1">
-                  <h3 className="font-semibold text-white">
-                    {exp.role} — {exp.name}
-                  </h3>
-                  <span className="text-sm text-neutral-300">
-                    {exp.duration}
-                  </span>
-                </div>
-                <p className=" text-neutral-300 mb-2">{exp.location}</p>
-
-                <div className="flex gap-8 flex-col md:flex-row">
-                  <div className="flex items-center">
-                    <Image
-                      alt={exp.name}
-                      src={exp.image}
-                      height={300}
-                      width={300}
-                      className="bg-white p-2 flex rounded-xl object-contain  h-[120px]"
-                    />
+              <div className="surface flex-1 p-5 sm:p-6">
+                <div className="flex flex-wrap items-start justify-between gap-3">
+                  <div className="flex items-center gap-4">
+                    <div
+                      className={cn(
+                        "flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-xl",
+                        exp.darkLogo ? "bg-white/5" : "bg-white p-1.5",
+                      )}
+                    >
+                      <Image
+                        alt={exp.name}
+                        src={exp.image}
+                        height={56}
+                        width={56}
+                        className="h-full w-full object-contain"
+                      />
+                    </div>
+                    <div>
+                      <h3 className="text-lg font-semibold text-white">{exp.role}</h3>
+                      <p className="font-medium text-amber-300">{exp.name}</p>
+                    </div>
                   </div>
-
-                  <ul className="flex flex-col gap-1">
-                    {exp.tasks.map((task, j) => (
-                      <li key={j} className=" text-neutral-400 leading-relaxed">
-                        • {task}
-                      </li>
-                    ))}
-                  </ul>
+                  <div className="text-right text-sm">
+                    <p
+                      className={cn(
+                        "inline-flex rounded-full px-2.5 py-0.5 font-medium",
+                        exp.current
+                          ? "border border-emerald-400/25 bg-emerald-500/10 text-emerald-200"
+                          : "text-white/60",
+                      )}
+                    >
+                      {exp.duration}
+                    </p>
+                    <p className="mt-1 flex items-center justify-end gap-1 text-white/45">
+                      <MapPin size={13} />
+                      {exp.location}
+                    </p>
+                  </div>
                 </div>
+
+                <ul className="mt-4 space-y-2">
+                  {exp.tasks.map((task, j) => (
+                    <li key={j} className="flex gap-2.5 leading-relaxed text-white/70">
+                      <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-amber-400/80" />
+                      {task}
+                    </li>
+                  ))}
+                </ul>
               </div>
             </div>
-          ))}
-        </div>
+          </FadeIn>
+          );
+        })}
       </div>
-    </div>
+    </section>
   );
 }

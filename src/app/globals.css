@@ -86,86 +86,122 @@
     @apply font-sans;
   }
 }
+/* ─────────────────────────────────────────────────────────────
+   Identidad visual compartida con trendly.studio
+   naranja #fb923c → ámbar #eab308 sobre fondo oscuro cálido
+   ───────────────────────────────────────────────────────────── */
 :root {
-  --font-sans: var(--font-geist-sans);
+  --font-sans: var(--font-inter);
   --font-mono: var(--font-geist-mono);
+  --brand-orange: #fb923c;
+  --brand-amber: #eab308;
+  --surface: rgba(24, 20, 17, 0.88);
 }
 
 body {
   font-family: var(--font-sans), system-ui, sans-serif;
 }
 
-h1,
-h2,
-h3,
 .font-mono {
   font-family: var(--font-mono), ui-monospace, monospace;
 }
 
-h1 {
-  font-size: 36px;
-}
-
-h2 {
-  font-size: 28px;
-}
 html {
   scroll-padding-top: 90px;
   scroll-behavior: smooth;
 }
-@keyframes mesh-drift-1 {
-  0%,
-  100% {
-    transform: translate(0, 0) scale(1);
+
+@layer utilities {
+  /* Degradado de marca (botones, elementos destacados) */
+  .bg-brand {
+    background-image: linear-gradient(90deg, var(--brand-orange), var(--brand-amber));
   }
-  33% {
-    transform: translate(180px, 160px) scale(1.15);
+  /* Texto con el degradado de marca */
+  .text-brand {
+    background-image: linear-gradient(90deg, var(--brand-orange), var(--brand-amber));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
   }
-  66% {
-    transform: translate(-40px, 400px) scale(0.95);
+  /* Panel oscuro translúcido (sin desenfoque: rinde mejor al hacer scroll) */
+  .surface {
+    background-color: var(--surface);
+    background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.035) 0%, rgba(255, 255, 255, 0) 40%);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 1rem;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.05),
+      0 10px 30px -12px rgba(0, 0, 0, 0.55);
+  }
+  .surface-inset {
+    background-color: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 0.75rem;
   }
 }
 
-@keyframes mesh-drift-2 {
-  0%,
-  100% {
-    transform: translate(0, 0) scale(1);
-  }
-  33% {
-    transform: translate(-100px, -190px) scale(1.1);
-  }
-  66% {
-    transform: translate(-350px, -150px) scale(0.9);
-  }
+/* ── Animaciones (las mismas de trendly.studio) ── */
+@keyframes mk-fade-up {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes mk-pop {
+  from { opacity: 0; transform: scale(0.85); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes mk-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+@keyframes mk-spin { to { transform: rotate(1turn); } }
+@keyframes mk-ping {
+  75%, 100% { transform: scale(2); opacity: 0; }
+}
+@keyframes mk-fade-in { from { opacity: 0; } to { opacity: 1; } }
+
+.mk-enter { animation: mk-fade-up 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) var(--d, 0ms) both; }
+.mk-pop { animation: mk-pop 0.5s cubic-bezier(0.3, 1.4, 0.5, 1) var(--d, 0ms) both; }
+.mk-float { animation: mk-float 6s ease-in-out var(--d, 0ms) infinite; }
+.mk-ping { animation: mk-ping 2s cubic-bezier(0, 0, 0.2, 1) infinite; }
+.mk-fade-in { animation: mk-fade-in 1.2s ease-out both; }
+
+/* Borde con degradado giratorio (tarjeta destacada) */
+.mk-glow-border { position: relative; isolation: isolate; overflow: hidden; }
+.mk-glow-border::before {
+  content: "";
+  position: absolute;
+  z-index: -2;
+  left: 50%;
+  top: 50%;
+  width: 200%;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  background: conic-gradient(from 0deg, transparent 0 60%, #fb923c 75%, #facc15 85%, transparent 95%);
+  animation: mk-spin 6s linear infinite;
+}
+.mk-glow-border::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 1px;
+  border-radius: inherit;
+  background: #14110f;
 }
 
-.animate-mesh-drift-1 {
-  animation: mesh-drift-1 6s ease-in-out infinite;
-}
-
-.animate-mesh-drift-2 {
-  animation: mesh-drift-2 8s ease-in-out infinite;
+@media (prefers-reduced-motion: reduce) {
+  .mk-enter, .mk-pop, .mk-float, .mk-ping, .mk-fade-in, .mk-glow-border::before {
+    animation: none !important;
+  }
+  html { scroll-behavior: auto; }
 }
 
 @keyframes skill-shake {
-  0%,
-  100% {
-    transform: rotate(0deg);
-  }
-  20% {
-    transform: rotate(-10deg);
-  }
-  40% {
-    transform: rotate(8deg);
-  }
-  60% {
-    transform: rotate(-6deg);
-  }
-  80% {
-    transform: rotate(4deg);
-  }
+  0%, 100% { transform: rotate(0deg); }
+  20% { transform: rotate(-10deg); }
+  40% { transform: rotate(8deg); }
+  60% { transform: rotate(-6deg); }
+  80% { transform: rotate(4deg); }
 }
-
-.skill-icon:hover {
+.skill-icon:hover img {
   animation: skill-shake 0.4s ease-in-out;
 }
